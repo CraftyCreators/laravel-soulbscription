@@ -2,6 +2,87 @@
 
 All notable changes to `laravel-soulbscription` will be documented in this file.
 
+## v4.4.2 - 2026-11-18
+
+### Highlights
+
+* Consuming a feature (`consume()`, `balance()`, `getRemainingCharges()`, `canConsume()`, ...) now works with a custom feature model whose class name differs from the package's (e.g. `TenantFeature`). In 4.4.1 it failed with `RelationNotFoundException`.
+* `HasSubscriptions::renewals()` now only returns renewals of the subscriber's own type. Before, subscribers of different models sharing an id (e.g. a `User` and a `Team` with id 1) saw each other's renewals.
+
+### What's Changed
+
+* Scope renewals to the subscriber type and consume with renamed feature models by @lucasdotvin in https://github.com/lucasdotvin/laravel-soulbscription/pull/163
+
+**Full Changelog**: https://github.com/lucasdotvin/laravel-soulbscription/compare/4.4.1...4.4.2
+
+## v4.4.1 - 2026-11-18
+
+### Highlights
+
+* `giveTicketFor()` and ticket feature loading now use the model configured in `soulbscription.models.feature` instead of always using the package's `Feature` model.
+* Package factories use the configured models, and still honor an explicit `$model`.
+* Models and relationships now name their tables, foreign keys and the `feature_plan` pivot explicitly. Custom models with a different class name (e.g. `TenantPlan extends Plan`) keep working against the published tables, without having to override `$table` or keys.
+
+### What's Changed
+
+* Use the configured feature model when giving and loading tickets by @AHMED-GAMAL-AG in https://github.com/lucasdotvin/laravel-soulbscription/pull/158
+* Name tables and keys explicitly so custom models can be renamed by @lucasdotvin in https://github.com/lucasdotvin/laravel-soulbscription/pull/162
+
+**Full Changelog**: https://github.com/lucasdotvin/laravel-soulbscription/compare/4.4.0...4.4.1
+
+## v4.4.0 - 2026-11-18
+
+### Highlights
+
+* Laravel 13 and PHP 8.4 support.
+* Fixes "Implicit conversion from float to int loses precision" deprecations with Carbon 3 (Laravel 11+) when calculating recurrences.
+* CI now tests Laravel 12 and 13 on PHP 8.2 to 8.4. Laravel 9 to 11 are no longer tested because Composer blocks their releases over security advisories, but `composer.json` still allows them.
+
+### What's Changed
+
+* build(deps): Bump codecov/codecov-action from 5.4.3 to 5.5.0 by @dependabot[bot] in https://github.com/lucasdotvin/laravel-soulbscription/pull/137
+* build(deps): Bump codecov/codecov-action from 5.5.0 to 5.5.1 by @dependabot[bot] in https://github.com/lucasdotvin/laravel-soulbscription/pull/138
+* build(deps): Bump codecov/codecov-action from 5.5.1 to 5.5.2 by @dependabot[bot] in https://github.com/lucasdotvin/laravel-soulbscription/pull/141
+* build(deps): Bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot[bot] in https://github.com/lucasdotvin/laravel-soulbscription/pull/142
+* build(deps): Bump codecov/codecov-action from 5.5.2 to 5.5.3 by @dependabot[bot] in https://github.com/lucasdotvin/laravel-soulbscription/pull/146
+* Fix CI and retire the develop branch by @lucasdotvin in https://github.com/lucasdotvin/laravel-soulbscription/pull/161
+* Add Laravel 13 and PHP 8.4 support by @AHMED-GAMAL-AG in https://github.com/lucasdotvin/laravel-soulbscription/pull/157
+* Return whole periods from getDateDifference() on Carbon 3 by @pou in https://github.com/lucasdotvin/laravel-soulbscription/pull/159
+
+### New Contributors
+
+* @AHMED-GAMAL-AG made their first contribution in https://github.com/lucasdotvin/laravel-soulbscription/pull/157
+* @pou made their first contribution in https://github.com/lucasdotvin/laravel-soulbscription/pull/159
+
+**Full Changelog**: https://github.com/lucasdotvin/laravel-soulbscription/compare/4.3.2...4.4.0
+
+## v4.3.2 - 2025-07-24
+
+### What's Changed
+
+* [Hotfix] Preset expiration in renewals for plans with no periodicity by @lucasdotvin in https://github.com/lucasdotvin/laravel-soulbscription/pull/135
+
+**Full Changelog**: https://github.com/lucasdotvin/laravel-soulbscription/compare/4.3.1...4.3.2
+
+## v4.3.1 - 2025-07-24
+
+### What's Changed
+
+* [Hotfix] Renewing subscriptions from plans with no periodicity by @lucasdotvin in https://github.com/lucasdotvin/laravel-soulbscription/pull/134
+
+**Full Changelog**: https://github.com/lucasdotvin/laravel-soulbscription/compare/4.3.0...4.3.1
+
+## 4.3.0 - 2025-07-22
+
+### What's Changed
+
+* build(deps): Bump codecov/codecov-action from 5.4.0 to 5.4.2 by @dependabot[bot] in https://github.com/lucasdotvin/laravel-soulbscription/pull/126
+* build(deps): Bump dependabot/fetch-metadata from 2.3.0 to 2.4.0 by @dependabot[bot] in https://github.com/lucasdotvin/laravel-soulbscription/pull/127
+* build(deps): Bump codecov/codecov-action from 5.4.2 to 5.4.3 by @dependabot[bot] in https://github.com/lucasdotvin/laravel-soulbscription/pull/128
+* [Release] Improvements to the handling of subscriptions with no expiration by @lucasdotvin in https://github.com/lucasdotvin/laravel-soulbscription/pull/132
+
+**Full Changelog**: https://github.com/lucasdotvin/laravel-soulbscription/compare/4.2.3...4.3.0
+
 ## 4.2.3 - 2025-03-21
 
 ### What's Changed

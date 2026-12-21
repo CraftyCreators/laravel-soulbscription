@@ -38,11 +38,14 @@ trait HasSubscriptions
 
     public function renewals()
     {
+        $subscription = app(config('soulbscription.models.subscription'));
+
         return $this->hasManyThrough(
             config('soulbscription.models.subscription_renewal'),
-            config('soulbscription.models.subscription'),
+            $subscription::class,
             'subscriber_id',
-        );
+            'subscription_id',
+        )->where($subscription->qualifyColumn('subscriber_type'), $this->getMorphClass());
     }
 
     public function subscription()
@@ -193,7 +196,7 @@ trait HasSubscriptions
             new LogicException('The tickets are not enabled in the configs.'),
         );
 
-        $feature = Feature::whereName($featureName)->firstOrFail();
+        $feature = config('soulbscription.models.feature')::whereName($featureName)->firstOrFail();
 
         $featureTicket = $this->featureTickets()
             ->make([
@@ -269,7 +272,7 @@ trait HasSubscriptions
         }
 
         return $this->featureConsumptions()
-            ->whereBelongsTo($feature)
+            ->whereBelongsTo($feature, 'feature')
             ->sum('consumption');
     }
 
@@ -390,7 +393,7 @@ trait HasSubscriptions
             return $this->loadedTicketFeatures;
         }
 
-        return $this->loadedTicketFeatures = Feature::with([
+        return $this->loadedTicketFeatures = config('soulbscription.models.feature')::with([
                 'tickets' => fn (HasMany $query) => $query->withoutExpired()->whereMorphedTo('subscriber', $this),
             ])
             ->whereHas(
